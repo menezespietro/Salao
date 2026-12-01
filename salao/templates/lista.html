@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block conteudo %}
+<div class="topo"><h1>{{ m.icone }} {{ m.titulo }}</h1><a class="btn" href="{{ url_for('form', modulo=modulo) }}">+ Novo</a></div>
+<input class="busca" type="search" placeholder="🔎 Buscar...">
+<div class="tabela"><table><thead><tr>{% for k, l in m.colunas %}<th>{{ l }}</th>{% endfor %}<th>Ações</th></tr></thead><tbody>
+{% for r in linhas %}<tr>{% for k, l in m.colunas %}<td>{{ r[k]|fmt(k) }}</td>{% endfor %}
+<td class="acoes"><a href="{{ url_for('form', modulo=modulo, id=r['id']) }}">Editar</a>
+<form method="post" action="{{ url_for('excluir', modulo=modulo, id=r['id']) }}" onsubmit="return confirm('Excluir este registro?')"><button class="perigo">Excluir</button></form></td></tr>
+{% else %}<tr><td colspan="9">Nenhum registro ainda.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

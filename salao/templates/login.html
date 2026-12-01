@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block conteudo %}
+<div class="hero"><div class="hero-txt"><div class="poste"></div>
+<h1>Corte &amp; Estilo</h1><p>Barbearia e salão: clientes, serviços e agenda num só lugar. Tradição na navalha, praticidade na gestão.</p>
+<ul class="selos"><li>✂️ Cortes</li><li>🧔 Barba</li><li>💈 Tradição</li></ul></div>
+<div class="card"><h1>Entrar</h1>
+<form method="post" novalidate>
+<label>E-mail<input name="email" type="email" required data-label="E-mail"></label>
+<label>Senha<input name="senha" type="password" required data-label="Senha"></label>
+<button class="btn">Entrar</button></form>
+<p>Não tem conta? <a href="{{ url_for('cadastro') }}">Cadastre-se</a></p></div></div>{% endblock %}

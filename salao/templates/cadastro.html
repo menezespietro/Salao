@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block conteudo %}
+<div class="hero"><div class="hero-txt"><div class="poste"></div><h1>Junte-se à equipe</h1><p>Crie seu acesso para gerenciar clientes, serviços e agendamentos.</p></div>
+<div class="card"><h1>Criar conta</h1>
+<form method="post" novalidate>
+<label>Nome<input name="nome" required data-label="Nome" value="{{ dados.get('nome','') }}"></label>
+<label>E-mail<input name="email" type="email" required data-label="E-mail" value="{{ dados.get('email','') }}"></label>
+<label>Senha<input name="senha" type="password" required data-label="Senha" data-forte>
+<small>Mín. 8 caracteres, com maiúscula, minúscula e número/símbolo.</small></label>
+<button class="btn">Cadastrar</button></form>
+<p><a href="{{ url_for('login') }}">Voltar ao login</a></p></div></div>{% endblock %}

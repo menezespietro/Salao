@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block conteudo %}
+<div class="card"><h1>{{ 'Editar' if id else 'Novo' }} — {{ m.titulo }}</h1>
+<form method="post" novalidate>
+{% for nome, label, tipo in m.campos %}<label>{{ label }}
+{% if tipo == 'select' %}<select name="{{ nome }}" required data-label="{{ label }}"><option value="">Selecione…</option>
+{% for o in opcoes[nome] %}<option value="{{ o['id'] }}" {{ 'selected' if dados.get(nome)|string == o['id']|string }}>{{ o['nome'] }}</option>{% endfor %}</select>
+{% else %}<input name="{{ nome }}" type="{{ tipo }}" data-label="{{ label }}"
+ value="{{ '' if tipo == 'password' else dados.get(nome, '') }}" {{ 'required' if not (tipo == 'password' and id) }}
+ {% if nome in ('cpf', 'telefone') %}data-mask="{{ nome }}"{% endif %}
+ {% if tipo == 'password' %}data-forte{% endif %} {% if tipo == 'number' %}step="any" min="0"{% endif %}>
+{% endif %}
+{% if tipo == 'password' %}<small>Mín. 8 caracteres, com maiúscula, minúscula e número/símbolo.{{ ' Deixe em branco para manter a atual.' if id }}</small>{% endif %}
+</label>{% endfor %}
+<button class="btn">Salvar</button> <a href="{{ url_for('listar', modulo=modulo) }}">Cancelar</a></form></div>{% endblock %}

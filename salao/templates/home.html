@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block conteudo %}
+<div class="banner"><h1>Bem-vindo, {{ session.nome }}! 💈</h1>
+<p>{% if session.perfil == 'admin' %}Você está logado como <span class="selo">ADMINISTRADOR</span> e gerencia também os usuários do sistema.{% else %}Gerencie clientes, serviços e a agenda do dia.{% endif %}</p></div>
+<div class="grid">
+{% for k, m in modulos.items() %}{% if k != 'usuarios' or session.perfil == 'admin' %}<a class="card" href="{{ url_for('listar', modulo=k) }}">
+<div class="icone">{{ m.icone }}</div><div class="num">{{ totais[k] }}</div><p>{{ m.titulo }}</p></a>{% endif %}{% endfor %}</div>{% endblock %}

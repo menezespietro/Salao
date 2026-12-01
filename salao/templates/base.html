@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}Corte &amp; Estilo{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}"></head>
+<body><div class="faixa"></div>
+{% if session.user_id %}<nav><a class="brand" href="{{ url_for('home') }}">✂️ Corte &amp; Estilo</a>
+{% for k, m in modulos.items() %}{% if k != 'usuarios' or session.perfil == 'admin' %}<a href="{{ url_for('listar', modulo=k) }}">{{ m.icone }} {{ m.titulo }}</a>{% endif %}{% endfor %}
+<span class="sp"></span><span class="quem">{{ session.nome }}{% if session.perfil == 'admin' %} <span class="selo">ADMIN</span>{% endif %}</span><a href="{{ url_for('logout') }}">Sair</a></nav>{% endif %}
+<main>
+{% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="msg {{ cat }}">{{ msg }}</div>{% endfor %}
+<div id="erros" class="msg erro" hidden></div>
+{% block conteudo %}{% endblock %}
+</main>
+<footer>💈 Corte &amp; Estilo — Barbearia e Salão · Sistema de gestão</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script></body></html>
